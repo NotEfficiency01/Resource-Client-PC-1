@@ -14,6 +14,7 @@ import org.jackhuang.hmcl.game.HMCLGameInstance;
 import org.jackhuang.hmcl.game.HMCLGameRepository;
 import org.jackhuang.hmcl.game.HMCLGameRepositorySnapshot;
 import org.jackhuang.hmcl.setting.GameSettings;
+import org.jackhuang.hmcl.ui.Controllers;
 import org.jackhuang.hmcl.ui.FXUtils;
 import org.jackhuang.hmcl.ui.SVG;
 import org.jackhuang.hmcl.ui.WeakListenerHolder;
@@ -94,7 +95,7 @@ public class GameInstancePage extends DecoratorAnimatedPage implements Decorator
                 screenshotsTab,
                 serversTab
         );
-        tabController.selectTab(gameSettingsTab);
+        tabController.selectTab(modListTab);
 
         addEventHandler(Navigator.NavigationEvent.NAVIGATED, this::onNavigated);
 
@@ -120,12 +121,15 @@ public class GameInstancePage extends DecoratorAnimatedPage implements Decorator
         }));
 
         getSidebar()
-                .addNavigationDrawerTab(tabController, gameSettingsTab, i18n("settings.game"), SVG.SETTINGS, SVG.SETTINGS_FILL)
-                .addNavigationDrawerTab(tabController, installerListTab, i18n("settings.tabs.installers"), SVG.DEPLOYED_CODE, SVG.DEPLOYED_CODE_FILL)
-                .addNavigationDrawerTab(tabController, modListTab, i18n("mods.manage"), SVG.EXTENSION, SVG.EXTENSION_FILL)
-                .addNavigationDrawerTab(tabController, resourcePackTab, i18n("resourcepack.manage"), SVG.TEXTURE)
-                .addNavigationDrawerTab(tabController, worldListTab, i18n("world.manage"), SVG.PUBLIC)
-                .addNavigationDrawerTab(tabController, schematicsTab, i18n("schematics.manage"), SVG.SCHEMA, SVG.SCHEMA_FILL);
+                .addNavigationDrawerTab(tabController, modListTab, "Dashboard", SVG.EXTENSION, SVG.EXTENSION_FILL)
+                .addNavigationDrawerTab(tabController, installerListTab, "Manage", SVG.DEPLOYED_CODE, SVG.DEPLOYED_CODE_FILL)
+                .addNavigationDrawerTab(tabController, gameSettingsTab, "Settings", SVG.SETTINGS, SVG.SETTINGS_FILL)
+                .addNavigationDrawerItem("Browse Mods", SVG.DOWNLOAD, () -> {
+                    Controllers.getDownloadPage().showModDownloads();
+                    Controllers.navigate(Controllers.getDownloadPage());
+                })
+                .addNavigationDrawerTab(tabController, resourcePackTab, "Resource Packs", SVG.TEXTURE)
+                .addNavigationDrawerTab(tabController, worldListTab, "Worlds", SVG.PUBLIC);
 
         PopupMenu browseList = new PopupMenu();
         JFXPopup browsePopup = new JFXPopup(browseList);

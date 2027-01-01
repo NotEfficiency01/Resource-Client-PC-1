@@ -10,7 +10,6 @@ import org.jackhuang.hmcl.game.HMCLGameInstance;
 import org.jackhuang.hmcl.game.ModpackHelper;
 import org.jackhuang.hmcl.setting.Accounts;
 import org.jackhuang.hmcl.setting.GameDirectoryManager;
-import org.jackhuang.hmcl.terracotta.TerracottaMetadata;
 import org.jackhuang.hmcl.ui.Controllers;
 import org.jackhuang.hmcl.ui.FXUtils;
 import org.jackhuang.hmcl.ui.SVG;
@@ -31,7 +30,6 @@ import org.jackhuang.hmcl.upgrade.UpdateChecker;
 import org.jackhuang.hmcl.util.Lang;
 import org.jackhuang.hmcl.util.StringUtils;
 import org.jackhuang.hmcl.util.io.FileUtils;
-import org.jackhuang.hmcl.util.platform.*;
 import org.jetbrains.annotations.Nullable;
 
 import java.nio.file.Path;
@@ -111,29 +109,6 @@ public class RootPage extends DecoratorAnimatedPage implements DecoratorPage {
             launcherSettingsItem.setPrepareAction(Controllers::prepareSettingsPage);
         }
 
-        // sixth item in left sidebar
-        AdvancedListItem terracottaItem = new AdvancedListItem();
-        terracottaItem.setLeftIcon(SVG.GRAPH2);
-        terracottaItem.setTitle(i18n("terracotta"));
-        terracottaItem.setOnAction(e -> {
-            if (TerracottaMetadata.PROVIDER != null) {
-                Controllers.navigate(Controllers.getTerracottaPage());
-            } else {
-                String message;
-                if (SystemInfo.SYSTEM_ARCH.getBits() == Bits.BIT_32)
-                    message = i18n("terracotta.unsupported.arch.32bit");
-                else if (SystemInfo.CURRENT_OS == OperatingSystem.WINDOWS
-                        && !SystemInfo.SYSTEM_VERSION.isAtLeast(OSVersion.WINDOWS_10))
-                    message = i18n("terracotta.unsupported.os.windows.old");
-                else if (SystemInfo.SYSTEM_PLATFORM.equals(NativePlatform.LINUX_LOONGARCH64_OW))
-                    message = i18n("terracotta.unsupported.arch.loongarch64_ow");
-                else
-                    message = i18n("terracotta.unsupported");
-
-                Controllers.dialog(message, null, MessageDialogPane.MessageType.WARNING);
-            }
-        });
-
         // the left sidebar
         getSidebar()
                 .startCategory(i18n("account").toUpperCase(Locale.ROOT))
@@ -144,7 +119,6 @@ public class RootPage extends DecoratorAnimatedPage implements DecoratorPage {
                 .add(downloadItem)
                 .startCategory(i18n("settings.launcher.general").toUpperCase(Locale.ROOT))
                 .add(launcherSettingsItem)
-                .add(terracottaItem)
                 .addNavigationDrawerItem(i18n("contact.chat"), SVG.CHAT, () -> {
                     Controllers.getSettingsPage().showFeedback();
                     Controllers.navigate(Controllers.getSettingsPage());

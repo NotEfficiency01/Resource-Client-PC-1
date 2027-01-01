@@ -443,47 +443,41 @@
     -fx-translate-y: 1px;
     -fx-max-height: 55px;
     -fx-min-height: 55px;
-    -fx-background-color: -monet-primary-container;
+    -fx-background-color: #1BD96A;
     -fx-opacity: 1; /* Override the opacity of disabled button */
     -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(27, 217, 106, 0.35), 14, 0.15, 0, 4);
 }
 
 .launch-pane > .jfx-button.launch-button {
-    -fx-max-width: 200px;
-    -fx-min-width: 200px;
-    -fx-border-width: 0 3px 0 0;
-    -fx-border-color: linear-gradient(
-        to bottom, 
-        transparent 0%, 
-        transparent 20%, 
-        -monet-on-surface-variant 20%,
-        -monet-on-surface-variant 80%,
-        transparent 80%, 
-        transparent 100%
-    );
-    -fx-background-radius: 4px 0 0 4px;
+    -fx-max-width: 196px;
+    -fx-min-width: 196px;
+    -fx-border-width: 0 1px 0 0;
+    -fx-border-color: rgba(6, 42, 20, 0.18);
+    -fx-background-radius: 14px 0 0 14px;
 }
 
 .launch-pane > .jfx-button.menu-button {
-    -fx-max-width: 27px;
-    -fx-min-width: 27px;
+    -fx-max-width: 34px;
+    -fx-min-width: 34px;
     -fx-font-size: 15px;
-    -fx-background-radius: 0 4px 4px 0;
+    -fx-background-radius: 0 14px 14px 0;
 }
 
 .launch-pane > .jfx-button > StackPane > .jfx-rippler {
-    -jfx-rippler-fill: -monet-on-primary-container;
+    -jfx-rippler-fill: #062A14;
     -jfx-mask-type: CIRCLE;
     -fx-padding: 0;
 }
 
 .launch-pane > .launch-button .label {
-    -fx-text-fill: -monet-on-primary-container;
+    -fx-text-fill: #062A14;
+    -fx-font-weight: bold;
     -fx-font-size: 14px;
 }
 
 .launch-pane .svg {
-    -fx-fill: -monet-on-primary-container;
+    -fx-fill: #062A14;
 }
 
 /*******************************************************************************
@@ -1086,7 +1080,7 @@
 
 .card {
     -fx-background-color: -monet-surface-container-low-transparent-80;
-    -fx-background-radius: 4;
+    -fx-background-radius: 14;
     -fx-padding: 8px;
 
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.26), 10, 0.12, -1, 2);
@@ -1094,14 +1088,14 @@
 
 .card-no-padding {
     -fx-background-color: -monet-surface-container-low-transparent-80;
-    -fx-background-radius: 4;
+    -fx-background-radius: 14;
 
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.26), 10, 0.12, -1, 2);
 }
 
 .card-non-transparent {
     -fx-background-color: -monet-surface-container-low;
-    -fx-background-radius: 4;
+    -fx-background-radius: 14;
     -fx-padding: 8px;
 
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.26), 5, 0.06, -0.5, 1);

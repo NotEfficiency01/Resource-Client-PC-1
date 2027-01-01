@@ -21,12 +21,12 @@ public final class Metadata {
     private Metadata() {
     }
 
-    public static final String NAME = "HMCL";
-    public static final String FULL_NAME = "Hello Minecraft! Launcher";
+public static final String NAME = "Resource Client";
+    public static final String FULL_NAME = "Resource Client";
     public static final String VERSION = System.getProperty("hmcl.version.override", JarUtils.getAttribute("hmcl.version", "@develop@"));
 
     /// Explicit Application User Model ID used for Windows taskbar grouping and pinning.
-    public static final String WINDOWS_APP_USER_MODEL_ID = "org.jackhuang.hmcl";
+    public static final String WINDOWS_APP_USER_MODEL_ID = "com.notefficiency.resourceclient";
 
     public static final String TITLE = NAME + " " + VERSION;
 
@@ -36,16 +36,16 @@ public final class Metadata {
     public static final int MINIMUM_SUPPORTED_JAVA_VERSION = 17;
     public static final int RECOMMENDED_JAVA_VERSION = 21;
 
-    public static final String PUBLISH_URL = "https://hmcl.huangyuhui.net";
-    public static final String REPOSITORY_URL = "https://github.com/HMCL-dev/HMCL";
+    public static final String PUBLISH_URL = "https://github.com/NotEfficiency01/Resource-Client-PC-1";
+    public static final String REPOSITORY_URL = "https://github.com/NotEfficiency01/Resource-Client-PC-1";
     public static final String HMCL_UPDATE_URL = System.getProperty("hmcl.update_source.override", PUBLISH_URL + "/api/update_link");
-    public static final String MANUAL_UPDATE_URL = "https://github.com/HMCL-dev/HMCL/releases";
+    public static final String MANUAL_UPDATE_URL = "https://github.com/NotEfficiency01/Resource-Client-PC-1/releases";
 
-    public static final String DOCS_URL = "https://docs.hmcl.net";
-    public static final String CONTACT_URL = DOCS_URL + "/help.html";
-    public static final String CHANGELOG_URL = DOCS_URL + "/changelog/";
-    public static final String EULA_URL = DOCS_URL + "/eula/hmcl.html";
-    public static final String GROUPS_URL = "https://www.bilibili.com/opus/905435541874409529";
+    public static final String DOCS_URL = "https://github.com/NotEfficiency01/Resource-Client-PC-1";
+    public static final String CONTACT_URL = "https://discord.gg/yHxPpNRZzg";
+    public static final String CHANGELOG_URL = "https://github.com/NotEfficiency01/Resource-Client-PC-1/releases";
+    public static final String EULA_URL = "https://github.com/NotEfficiency01/Resource-Client-PC-1";
+    public static final String GROUPS_URL = "https://discord.gg/yHxPpNRZzg";
 
     public static final String BUILD_CHANNEL = JarUtils.getAttribute("hmcl.version.type", "nightly");
     public static final String GITHUB_SHA = JarUtils.getAttribute("hmcl.version.hash", null);

@@ -32,6 +32,11 @@ jobs:
       name: Get short SHA
       shell: bash
       run: echo "SHORT_SHA=${GITHUB_SHA::7}" >> $GITHUB_ENV
+    - name: Rename outputs to ResourceClient
+      shell: bash
+      run: |
+        cp "$(ls HMCL/build/libs/HMCL-*.exe | head -n 1)" HMCL/build/libs/ResourceClient.exe
+        cp "$(ls HMCL/build/libs/HMCL-*.jar | head -n 1)" HMCL/build/libs/ResourceClient.jar
     - if: failure()
       name: Upload test report
       uses: actions/upload-artifact@v7
@@ -41,12 +46,12 @@ jobs:
     - name: Upload EXE
       uses: actions/upload-artifact@v7
       with:
-        name: ResourceClient-${{ env.SHORT_SHA }}-exe
-        path: HMCL/build/libs/HMCL-*.exe
+        name: ResourceClient-windows-exe
+        path: HMCL/build/libs/ResourceClient.exe
         archive: false
     - name: Upload JAR
       uses: actions/upload-artifact@v7
       with:
-        name: ResourceClient-${{ env.SHORT_SHA }}-jar
-        path: HMCL/build/libs/HMCL-*.jar
+        name: ResourceClient-jar
+        path: HMCL/build/libs/ResourceClient.jar
         archive: false
